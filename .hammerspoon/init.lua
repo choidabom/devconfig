@@ -42,6 +42,31 @@ end
 
 bindAppKeys()
 
+local WORKSHOP_KEY = 'W'
+local workshopTask
+
+local function isWorkshopTitle(title)
+    return title == 'workshop' or title:match('^%(%d+%) workshop$') ~= nil
+end
+
+local function openWorkshop()
+    local chrome = hs.application.get('com.google.Chrome')
+    if chrome then
+        for _, w in ipairs(chrome:allWindows()) do
+            if isWorkshopTitle(w:title() or '') then
+                w:unminimize()
+                w:focus()
+                return
+            end
+        end
+    end
+    workshopTask = hs.task.new('/bin/bash', nil,
+        {'-c', '. "$HOME/.nvm/nvm.sh" && exec "$HOME/devconfig-private/bin/workshop" up'})
+    workshopTask:start()
+end
+
+hs.hotkey.bind(APP_MODS, WORKSHOP_KEY, openWorkshop)
+
 local function keyFor(app)
     for k, prog in pairs(keyMap) do
         if prog:lower() == app:lower() then return k end
@@ -81,7 +106,9 @@ local function pickKey(app)
         table.insert(choices, {text = '연결 해제', subText = cur .. ' → ' .. app, key = ''})
     end
     for c in ('ABCDEFGHIJKLMNOPQRSTUVWXYZ'):gmatch('.') do
-        table.insert(choices, {text = c, subText = keyMap[c] and ('현재: ' .. keyMap[c]) or '비어 있음', key = c})
+        if c ~= WORKSHOP_KEY then
+            table.insert(choices, {text = c, subText = keyMap[c] and ('현재: ' .. keyMap[c]) or '비어 있음', key = c})
+        end
     end
     chooser = hs.chooser.new(function(choice)
         if not choice then return end

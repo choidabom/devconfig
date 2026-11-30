@@ -49,6 +49,12 @@ https://github.com/Hammerspoon/hammerspoon
 
 앱 목록은 `/Applications`, `/Applications/Utilities`, `/System/Applications`, `/System/Applications/Utilities`, `~/Applications`의 `.app`과 Finder다.
 
+### 공방(W)
+
+- `cmd + ctrl + W`는 공방 전용이다. 키 목록에 `W`가 나오지 않는다.
+- 공방 Chrome 창이 열려 있으면 그 창으로 이동한다. 없으면 `~/devconfig-private/bin/workshop up`을 실행해 서버를 띄우고 창을 연다.
+- 공방은 `.app`이 아니라서 `keymap.json`이 아니라 `init.lua`에 따로 적었다.
+
 ### 매핑 저장 위치
 
 - 연결 결과는 `.hammerspoon/keymap.json`에 저장된다. `~/.hammerspoon`이 이 레포의 `.hammerspoon`을 가리키므로 연결할 때마다 레포의 파일이 바뀐다.
