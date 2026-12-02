@@ -45,8 +45,9 @@ bindAppKeys()
 local WORKSHOP_KEY = 'W'
 local workshopTask
 
+-- Chrome 은 프로필이 여럿이면 창 제목 뒤에 ' - 프로필 이름' 을 붙인다
 local function isWorkshopTitle(title)
-    return title == 'workshop' or title:match('^%(%d+%) workshop$') ~= nil
+    return (title:gsub(' %- .*$', '')) == 'workshop'
 end
 
 local function openWorkshop()
