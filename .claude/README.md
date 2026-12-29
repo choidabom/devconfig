@@ -176,25 +176,19 @@ Task 도구에서 호출하는 AI 페르소나.
 
 | 스킬 | 용도 | 트리거 키워드 |
 |------|------|--------------|
-| `usage-pattern-analyzer` | 도구 사용 패턴 분석 | "사용 패턴" |
 
 ### 도구 가이드
 
 | 스킬 | 용도 |
 |------|------|
 | `obsidian-vault` | Obsidian vault 경로, 태그 체계, 검색 가이드 |
-| `gh` | GitHub CLI 작업 가이드 |
 | `vis` | vault-intelligence 검색 도구 가이드 |
 
 ### 콘텐츠/개발
 
 | 스킬 | 용도 |
 |------|------|
-| `react-best-practices` | React 모범 사례 |
-| `prompt-contracts` | 프롬프트 계약 패턴 |
-| `pdf-processing-pro` | PDF 처리 |
 | `skill-creator` | 새 스킬 생성 도우미 |
-| `backlog-md` | 백로그 관리 |
 | `brunch-writer` | 브런치 글 작성 |
 
 ## hooks/ - 훅 스크립트
